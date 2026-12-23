@@ -1,3 +1,4 @@
+
 # CyberSafe – Application de sensibilisation à la cybersécurité
 
 ## Présentation
@@ -27,10 +28,10 @@ L'application propose deux espaces : un espace utilisateur et un espace administ
 
 ## Technologies utilisées
 
-- Flutter et Dart
-- Firebase Authentication
-- Cloud Firestore
-- Provider
+- **Flutter et Dart** : développement de l'application mobile.
+- **Firebase Authentication** : authentification des utilisateurs.
+- **Cloud Firestore** : stockage et gestion des données.
+- **Provider** : gestion de l'état de l'application.
 
 ## Architecture du projet
 
@@ -109,30 +110,43 @@ Le projet est basé sur une structure Flutter existante, qui a été adaptée et
 
 Les modifications apportées concernent notamment les fonctionnalités de cybersécurité, les espaces utilisateur et administrateur, la gestion des quiz et l'intégration de Firebase.
 
-
-<<<<<<< HEAD
-=======
-Le projet a été adapté sous le nom CyberSafe. Les modifications et améliorations sont présentées dans le code source et dans les fonctionnalités décrites ci-dessus.
 ## 📱 Application Screenshots
->>>>>>> 21770dd (Add application screenshots to README)
 
-### 1. Login
-![Login](screenshots/login.jpg)
-
-### 2. Register
-![Register](screenshots/register.jpg)
-
-### 3. User Interface
-![User Interface](screenshots/user-interface.jpg)
-
-### 4. Quiz
-![Quiz](screenshots/interface-quiz.jpg)
-
-### 5. Quiz History
-![Quiz History](screenshots/quiz-history.jpg)
-
-### 6. Leaderboard
-![Leaderboard](screenshots/leaderboard.jpg)
-
-### 7. Admin Interface
-![Admin Interface](screenshots/admin-interface.jpg)
+<table>
+  <tr>
+    <td align="center">
+      <strong>Login</strong><br/>
+      <img src="./screenshots/login.jpg" width="180" alt="Login"/>
+    </td>
+    <td align="center">
+      <strong>Register</strong><br/>
+      <img src="./screenshots/register.jpg" width="180" alt="Register"/>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>User Interface</strong><br/>
+      <img src="./screenshots/user-interface.jpg" width="180" alt="User Interface"/>
+    </td>
+    <td align="center">
+      <strong>Quiz</strong><br/>
+      <img src="./screenshots/interface-quiz.jpg" width="180" alt="Quiz"/>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>Quiz History</strong><br/>
+      <img src="./screenshots/quiz-history.jpg" width="180" alt="Quiz History"/>
+    </td>
+    <td align="center">
+      <strong>Leaderboard</strong><br/>
+      <img src="./screenshots/leaderboard.jpg" width="180" alt="Leaderboard"/>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <strong>Admin Interface</strong><br/>
+      <img src="./screenshots/admin-interface.jpg" width="180" alt="Admin Interface"/>
+    </td>
+  </tr>
+</table>
