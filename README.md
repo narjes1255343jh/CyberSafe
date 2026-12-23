@@ -110,4 +110,29 @@ Le projet est basé sur une structure Flutter existante, qui a été adaptée et
 Les modifications apportées concernent notamment les fonctionnalités de cybersécurité, les espaces utilisateur et administrateur, la gestion des quiz et l'intégration de Firebase.
 
 
+<<<<<<< HEAD
+=======
+Le projet a été adapté sous le nom CyberSafe. Les modifications et améliorations sont présentées dans le code source et dans les fonctionnalités décrites ci-dessus.
+## 📱 Application Screenshots
+>>>>>>> 21770dd (Add application screenshots to README)
 
+### 1. Login
+![Login](screenshots/login.jpg)
+
+### 2. Register
+![Register](screenshots/register.jpg)
+
+### 3. User Interface
+![User Interface](screenshots/user-interface.jpg)
+
+### 4. Quiz
+![Quiz](screenshots/interface-quiz.jpg)
+
+### 5. Quiz History
+![Quiz History](screenshots/quiz-history.jpg)
+
+### 6. Leaderboard
+![Leaderboard](screenshots/leaderboard.jpg)
+
+### 7. Admin Interface
+![Admin Interface](screenshots/admin-interface.jpg)
