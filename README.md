@@ -109,6 +109,5 @@ Le projet est basé sur une structure Flutter existante, qui a été adaptée et
 
 Les modifications apportées concernent notamment les fonctionnalités de cybersécurité, les espaces utilisateur et administrateur, la gestion des quiz et l'intégration de Firebase.
 
-**Projet de départ :** [Ajouter ici le lien du projet original et les informations d'attribution nécessaires.]
 
 
