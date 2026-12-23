@@ -1,10 +1,10 @@
-# CyberSafe – Application mobile de sensibilisation à la cybersécurité
+# CyberSafe – Application de sensibilisation à la cybersécurité
 
 ## Présentation
 
-CyberSafe est une application mobile développée avec Flutter. Elle permet aux utilisateurs d'améliorer leurs connaissances en cybersécurité à travers des quiz interactifs, des défis, un classement et des conseils pratiques.
+CyberSafe est une application développée avec Flutter qui permet aux utilisateurs d'améliorer leurs connaissances en cybersécurité à travers des quiz interactifs, des défis et des conseils pratiques.
 
-Le projet est basé sur une structure Flutter existante qui a été adaptée et enrichie pour répondre aux besoins de l'application CyberSafe.
+L'application propose deux espaces : un espace utilisateur et un espace administrateur.
 
 ## Fonctionnalités
 
@@ -13,7 +13,7 @@ Le projet est basé sur une structure Flutter existante qui a été adaptée et 
 - Gestion du profil utilisateur.
 - Consultation des catégories et des défis en cybersécurité.
 - Participation à des quiz à choix multiples et à des questions Vrai/Faux.
-- Affichage des résultats et consultation de l'historique.
+- Consultation des résultats et de l'historique.
 - Classement des utilisateurs selon leurs scores.
 - Consultation de conseils pratiques en cybersécurité.
 - Signalement de problèmes.
@@ -22,70 +22,93 @@ Le projet est basé sur une structure Flutter existante qui a été adaptée et 
 - Gestion des utilisateurs.
 - Gestion des catégories et des défis.
 - Ajout, modification et suppression des questions.
-- Consultation des résultats des utilisateurs.
+- Consultation des résultats.
 - Consultation et gestion des signalements.
 
 ## Technologies utilisées
 
-- **Flutter / Dart** : développement de l'application mobile.
-- **Firebase Authentication** : authentification des utilisateurs.
-- **Cloud Firestore** : stockage et gestion des données.
-- **Provider** : gestion de l'état de l'application.
+- Flutter et Dart
+- Firebase Authentication
+- Cloud Firestore
+- Provider
 
 ## Architecture du projet
 
 ```text
 lib/
-├── models/       # Modèles de données
-├── providers/    # Gestion de l'état
-├── screens/      # Interfaces utilisateur et administrateur
-├── services/     # Services Firebase et données
-├── theme/        # Thèmes et styles
+├── models/
+├── providers/
+├── screens/
+├── services/
+│   └── seed_data/
 ├── firebase_options.dart
 └── main.dart
 
-assets/           # Ressources de l'application
-android/          # Configuration Android
-firestore.rules   # Règles de sécurité Firestore
-firebase.json     # Configuration Firebase
-pubspec.yaml      # Dépendances Flutter
+android/
+ios/
+linux/
+macos/
+web/
+windows/
+
+firebase.json
+firestore.rules
+pubspec.yaml
+pubspec.lock
 ```
 
 ## Installation et lancement
 
-Prérequis :
+### Prérequis
 - Flutter SDK
 - Dart SDK
 - Visual Studio Code
 - Un projet Firebase configuré
 
-Depuis le dossier du projet :
+### Commandes
 
-```powershell
+Récupérer les dépendances :
+
+```bash
 flutter pub get
-flutter analyze
-flutter run
 ```
 
-Pour vérifier les appareils disponibles :
+Vérifier le code :
 
-```powershell
+```bash
+flutter analyze
+```
+
+Afficher les appareils disponibles :
+
+```bash
 flutter devices
+```
+
+Lancer l'application :
+
+```bash
+flutter run
 ```
 
 ## Configuration Firebase
 
 Pour exécuter l'application, il faut :
 
-1. Configurer Firebase Authentication avec la méthode Email/Password.
+1. Configurer Firebase Authentication avec Email/Password.
 2. Configurer Cloud Firestore.
-3. Configurer les options Firebase pour les plateformes utilisées.
-4. Déployer les règles de sécurité Firestore.
-5. Préparer un compte administrateur de manière sécurisée.
+3. Configurer les options Firebase nécessaires.
+4. Vérifier et déployer les règles de sécurité Firestore.
+5. Configurer le compte administrateur de manière sécurisée.
 
-Ne jamais publier de clés privées de comptes de service Firebase ou d'autres identifiants secrets.
+Ne jamais publier de clés privées ou d'identifiants secrets.
 
-## Évolution du projet
+## Origine et évolution du projet
 
-Le projet a été adapté sous le nom CyberSafe. Les modifications et améliorations sont présentées dans le code source et dans les fonctionnalités décrites ci-dessus.
+Le projet est basé sur une structure Flutter existante, qui a été adaptée et enrichie pour développer l'application CyberSafe.
+
+Les modifications apportées concernent notamment les fonctionnalités de cybersécurité, les espaces utilisateur et administrateur, la gestion des quiz et l'intégration de Firebase.
+
+**Projet de départ :** [Ajouter ici le lien du projet original et les informations d'attribution nécessaires.]
+
 
