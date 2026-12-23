@@ -1,0 +1,126 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Check if a user is authenticated
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Check if the connected user is an Admin
+    function isAdmin() {
+      return signedIn()
+        && exists(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        )
+        && get(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        ).data.isAdmin == true;
+    }
+
+    // =========================
+    // USERS
+    // =========================
+   match /users/{userId} {
+  allow read: if signedIn();
+
+  allow create: if (
+    signedIn()
+    && request.auth.uid == userId
+    && request.resource.data.isAdmin == false
+  ) || isAdmin();
+
+  allow update: if signedIn()
+    && (
+      (
+        request.auth.uid == userId
+        && request.resource.data.isAdmin
+          == resource.data.isAdmin
+      )
+      || isAdmin()
+    );
+
+  allow delete: if isAdmin();
+}
+    // =========================
+    // CATEGORIES
+    // =========================
+    match /categories/{categoryId} {
+
+      allow read: if signedIn();
+
+      allow create, update, delete: if isAdmin();
+    }
+
+    // =========================
+    // QUESTIONS
+    // =========================
+    match /questions/{questionId} {
+
+      allow read: if signedIn();
+
+      allow create, update, delete: if isAdmin();
+    }
+
+    // =========================
+    // RESULTS
+    // =========================
+    match /results/{resultId} {
+
+      // User can create only their own result
+      allow create: if signedIn()
+        && request.resource.data.userId
+          == request.auth.uid;
+
+      // User reads own results
+      // Admin reads all results
+      allow read: if signedIn()
+        && (
+          resource.data.userId == request.auth.uid
+          || isAdmin()
+        );
+
+      // Results cannot be modified or deleted
+      allow update, delete: if false;
+    }
+
+    // =========================
+    // NOTIFICATIONS
+    // =========================
+    match /notifications/{notificationId} {
+
+      // User reads own notifications
+      allow read: if signedIn()
+        && resource.data.userId == request.auth.uid;
+
+      // User creates own unread notifications
+      allow create: if signedIn()
+        && request.resource.data.userId
+          == request.auth.uid
+        && request.resource.data.isRead == false;
+
+      // User can only mark notification as read
+      allow update: if signedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId
+          == resource.data.userId
+        && request.resource.data.diff(resource.data)
+          .affectedKeys()
+          .hasOnly(['isRead'])
+        && request.resource.data.isRead == true;
+
+      // User can delete own notifications
+      allow delete: if signedIn()
+        && resource.data.userId == request.auth.uid;
+    }
+
+    // =========================
+    // DEFAULT DENY
+    // =========================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

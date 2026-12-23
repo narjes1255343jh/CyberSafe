@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "62758139578",
+    "project_id": "quizzical-narjes",
+    "storage_bucket": "quizzical-narjes.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:62758139578:android:7703bdae814e8d47f37483",
+        "android_client_info": {
+          "package_name": "com.example.quizzical"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAeZWso8pUwVnccl833KtXO0xix9NZ2g8w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
